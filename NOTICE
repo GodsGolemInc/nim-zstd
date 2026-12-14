@@ -1,0 +1,22 @@
+nim-zstd
+Copyright 2026 Gods & Golem, Inc.
+
+zstd (vendor/zstd/)
+  Source:   https://github.com/facebook/zstd
+  Version:  v1.5.7 (released 2025-02-19)
+  Archive:  https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+            SHA-256 eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+            (equal to the zstd-1.5.7.tar.gz.sha256 published with the release)
+  License:  zstd is dual-licensed, BSD (3-clause) or GPLv2. This product uses
+            it under the BSD license only; the licence text is
+            vendor/zstd/LICENSE, copied unchanged.
+  Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+  What was taken: vendor/zstd/zstd.c, the single-file library (compression and
+  decompression) that the archive's own amalgamation script produced:
+    python3 -I build/single_file_libs/combine.py -r lib \
+      -x legacy/zstd_legacy.h -o zstd.c build/single_file_libs/zstd-in.c
+  SHA-256 of zstd.c:
+    208e110a1f052d007242d4eef6ed20a03ab1dc6e13eb2c4ff8d158112120ba8e
+  zstd.c is not edited. The legacy format decoders, the assembly decoder and the
+  rest of the upstream build (Makefile, CMake, programs/) were not taken.

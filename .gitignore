@@ -1,0 +1,9 @@
+nimcache/
+.DS_Store
+/bin/
+# Nim test binaries have no extension: ignore all but sources
+/tests/**/*
+!/tests/**/
+!/tests/**/*.nim
+# The vendored zstd C source is compiled in (NOTICE)
+!/vendor/zstd/
